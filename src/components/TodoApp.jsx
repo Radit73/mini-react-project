@@ -14,12 +14,7 @@ function TodoApp() {
   };
 
   const removeTodo = (index) => setTodos(todos.filter((_, i) => i !== index));
-
-  const startEdit = (index) => {
-    setEditIndex(index);
-    setEditInput(todos[index]);
-  };
-
+  const startEdit = (index) => { setEditIndex(index); setEditInput(todos[index]); };
   const updateTodo = () => {
     if (editInput.trim()) {
       const updated = [...todos];
@@ -29,16 +24,12 @@ function TodoApp() {
       setEditInput("");
     }
   };
-
-  const cancelEdit = () => {
-    setEditIndex(null);
-    setEditInput("");
-  };
+  const cancelEdit = () => { setEditIndex(null); setEditInput(""); };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-base-200">
-      <div className="card w-full max-w-md bg-base-100 shadow-xl p-6">
-        <h2 className="text-2xl font-bold text-center mb-4">Todo App 📝</h2>
+    <div className="flex flex-col items-center justify-center min-h-screen">
+      <div className="card w-full max-w-md bg-base-100 shadow-xl p-6 backdrop-blur-md bg-opacity-90">
+        <h2 className="text-2xl font-bold text-center mb-4 text-primary">Todo App 📝</h2>
 
         <div className="flex gap-2 mb-4">
           <input
@@ -48,9 +39,7 @@ function TodoApp() {
             onChange={(e) => setInput(e.target.value)}
             className="input input-bordered w-full"
           />
-          <button onClick={addTodo} className="btn btn-primary">
-            Tambah
-          </button>
+          <button onClick={addTodo} className="btn btn-primary">Tambah</button>
         </div>
 
         {todos.length > 0 ? (
@@ -66,12 +55,8 @@ function TodoApp() {
                       className="input input-bordered w-full"
                     />
                     <div className="flex gap-2">
-                      <button onClick={updateTodo} className="btn btn-success btn-sm flex-1">
-                        ✅ Simpan
-                      </button>
-                      <button onClick={cancelEdit} className="btn btn-error btn-sm flex-1">
-                        ❌ Batal
-                      </button>
+                      <button onClick={updateTodo} className="btn btn-success btn-sm flex-1">✅ Simpan</button>
+                      <button onClick={cancelEdit} className="btn btn-error btn-sm flex-1">❌ Batal</button>
                     </div>
                   </div>
                 ) : (
